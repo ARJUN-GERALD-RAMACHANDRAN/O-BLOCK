@@ -2,8 +2,10 @@
 
 Git author, commit signature, and pull request author are three different
 identities. See [docs/git-identity.md](docs/git-identity.md) for the intended
-repo-local author (`ARJUN-GERALD-RAMACHANDRAN <arjun@ramachandran.xyz>`), how
-to verify it, and the limits of hosted agent signing.
+repo-local author (`ARJUN-GERALD-RAMACHANDRAN <arjun@ramachandran.xyz>`), the
+`github-actions[bot]` workflow that opens PRs without a personal account, and
+the limits of hosted agent signing. GitHub cannot make the organization login
+the PR author.
 
 The root `index.html` is the canonical site entry point. It loads the shipped
 GameMaker game from `html5game/RetroBowl.js` and adds the Xbox/gamepad controls.

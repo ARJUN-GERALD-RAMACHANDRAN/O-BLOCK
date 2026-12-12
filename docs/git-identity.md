@@ -60,6 +60,31 @@ git verify-commit HEAD
 `git verify-commit` checks the signature against the key that made it. A
 verified Cursor SSH signature is still a Cursor signature.
 
+## Easiest bot that is not a personal account
+
+GitHub will not set a pull request `author` to an organization login. The
+organization can own the repo and own a bot; the PR still shows a User or Bot.
+
+The lowest-friction bot for this repo is **`github-actions[bot]`**, using
+`.github/workflows/organization-identity-check.yml` and `GITHUB_TOKEN`. Do
+not substitute a personal access token.
+
+After this workflow is on the default branch:
+
+1. In the repository (or org) Actions settings, enable **Allow GitHub
+   Actions to create and approve pull requests**.
+2. Open
+   [Actions → Organization identity check](https://github.com/ARJUN-GERALD-RAMACHANDRAN/O-BLOCK/actions/workflows/organization-identity-check.yml)
+   and run **workflow_dispatch**.
+3. The new PR’s `author` should be `github-actions[bot]`. Git commit
+   `user.name` / `user.email` are still
+   `ARJUN-GERALD-RAMACHANDRAN <arjun@ramachandran.xyz>`.
+
+Cursor Cloud Agent pull requests keep using whatever GitHub account is
+connected to Cursor (today that is a member user, not this bot). Connecting
+Cursor to a machine user, or only opening PRs through this workflow, is how
+those stay off a personal login.
+
 ## If the environment injects a different identity
 
 Stop rather than bypassing signing, rewriting `main`, force-pushing, or
