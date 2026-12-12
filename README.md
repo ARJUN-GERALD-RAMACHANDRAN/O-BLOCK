@@ -1,5 +1,10 @@
 # O-BLOCK Retro Bowl
 
+Git author, commit signature, and pull request author are three different
+identities. See [docs/git-identity.md](docs/git-identity.md) for the intended
+repo-local author (`ARJUN-GERALD-RAMACHANDRAN <arjun@ramachandran.xyz>`), how
+to verify it, and the limits of hosted agent signing.
+
 The root `index.html` is the canonical site entry point. It loads the shipped
 GameMaker game from `html5game/RetroBowl.js` and adds the Xbox/gamepad controls.
 `production.html` and the files under `fix/` are retained legacy artifacts; do
