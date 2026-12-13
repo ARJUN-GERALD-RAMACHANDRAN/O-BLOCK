@@ -32,11 +32,11 @@ A gamepad is optional. Keyboard works immediately:
 - **A / Space / Enter:** select, snap, continue
 - **Arrows / D-pad:** choose team or play
 - **WASD:** move the quarterback or runner
-- **Z / X / C / V:** receivers X / Y / B / RB
+- **X (keyboard Z):** dive on a run or after a catch; dump a screen to the back while the QB still has the ball
+- **Y / B / RB (keyboard X / C / V):** receivers. After **View / F**, X is the top receiver instead of a dump
 - **E or Shift:** bullet pass
-- **Q:** screen dump
-- **F or View:** pass-target overlay hint
-- **Z on a run:** dive
+- **Q / LT:** screen dump (same throw as X while passing)
+- **F or View:** pass-target overlay — then hold a receiver to aim
 - **Ctrl / R:** scramble
 
 Saves live in this browser under `oblockFootballCareer`.
@@ -67,7 +67,7 @@ That typechecks, bundles `src/game` into `js/game.js`, and runs `node --test tes
 
 ## How a TypeScript drive works
 
-Pick a play before the snap. Short and deep passes use the receiver buttons; release to lob or press RT for a bullet. Screen dumps to the running back. Runs hand off — steer with the stick and dive with X. Opponent possessions are simulated until you get the ball back. A season is seven weeks.
+Pick a play before the snap. **X** dives when you are running and dumps a screen to the running back while the quarterback still has the ball. Short and deep passes can also use View plus a receiver button; release to lob or press RT for a bullet. Opponent possessions are simulated until you get the ball back. A season is seven weeks. Career progress saves in this browser under `oblockFootballCareer`. The playable game at `/` is TypeScript only.
 
 ## Offline cache
 

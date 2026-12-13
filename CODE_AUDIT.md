@@ -10,7 +10,9 @@ or real-hardware test. Do not decompile `html5game/RetroBowl.js`.
 ### What is working well
 
 - The playable game is TypeScript (`src/game/`), bundled to `js/game.js`.
-- Input is a named Xbox/keyboard map, not a GameMaker symbol patch.
+- Input is a named Xbox/keyboard map, not a GameMaker symbol patch. Xbox **X**
+  (keyboard Z) dives while you are running and dumps a screen to the running
+  back while the quarterback still has the ball. View then X is the top receiver.
 - Downs, scoring, catch windows, and season records are pure functions with tests.
 - Live plays run on a canvas field with original teams, names, and audio.
 - Keyboard play works without a physical controller so the game can be verified.

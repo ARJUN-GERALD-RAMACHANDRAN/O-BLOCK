@@ -246,8 +246,8 @@ export function resolveUntilUserPlays(game: DownState, userTeamId: string, rng: 
 }
 
 export const PLAY_CALLS: { id: PlayCall; label: string; hint: string }[] = [
-    { id: "short_pass", label: "Short pass", hint: "Hold a receiver, release to lob." },
-    { id: "deep_pass", label: "Deep pass", hint: "Go routes. E / RT for a bullet." },
-    { id: "screen", label: "Screen", hint: "Q / LT dumps to the back." },
-    { id: "run", label: "Inside run", hint: "Steer with the stick. Z dives." }
+    { id: "short_pass", label: "Short pass", hint: "X dumps. View then hold a receiver." },
+    { id: "deep_pass", label: "Deep pass", hint: "Go routes. E bullet. X dumps." },
+    { id: "screen", label: "Screen", hint: "X or LT dumps to the back." },
+    { id: "run", label: "Inside run", hint: "Steer. X dives." }
 ];

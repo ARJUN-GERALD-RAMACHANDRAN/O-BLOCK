@@ -5,8 +5,9 @@
   "scripts": {
     "build": "esbuild src/game/index.ts --bundle --outfile=js/game.js --target=es2019 --sourcemap",
     "build:rules": "esbuild src/game/rules.ts --bundle --platform=node --format=cjs --outfile=js/rules.cjs",
+    "build:test-libs": "esbuild src/game/controls.ts --bundle --platform=node --format=cjs --outfile=js/controls.cjs && esbuild src/game/play.ts --bundle --platform=node --format=cjs --outfile=js/play.cjs",
     "typecheck": "tsc --noEmit",
-    "test": "npm run build:rules && node --test tests/*.test.js",
+    "test": "npm run build:rules && npm run build:test-libs && node --test tests/*.test.js",
     "prepare-game": "npm run typecheck && npm run build && npm run test"
   },
   "devDependencies": {

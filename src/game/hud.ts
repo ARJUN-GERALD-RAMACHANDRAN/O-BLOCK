@@ -54,8 +54,8 @@ export function renderHud(
     hud.status.classList.add("connected");
     hud.audio.hidden = audioHidden;
     hud.hint.textContent = receiverMode
-        ? "Hold X/Y/B/RB (Z/X/C/V) to aim. Release to lob or press RT (E) for a bullet. X (Z) dives on runs."
-        : "Arrows pick a play, A/Space snaps. WASD moves. F shows receivers. Q screen, E bullet, Z dive, V handoff.";
+        ? "Hold X/Y/B/RB (Z/X/C/V) to aim. Release to lob or press RT (E) for a bullet. X still dives when you are running."
+        : "X / Z dives on a run or after a catch, and dumps a screen while the QB has the ball. View then X/Y/B/RB to aim receivers. Q / LT also dumps.";
 }
 
 export function wireFullscreen(button: HTMLButtonElement): void {

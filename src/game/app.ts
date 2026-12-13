@@ -12,7 +12,8 @@ import {
     simulateRemainingCpuGames,
     startUserGame
 } from "./rules";
-import { createLivePlay, receiverForButton, snapPlay, stepPlay, throwPass } from "./play";
+import { xButtonAction } from "./controls";
+import { createLivePlay, receiverForButton, snapPlay, stepPlay, throwPass, throwScreenPass } from "./play";
 import { renderFrame, resizeCanvas } from "./render";
 import { clearCareer, loadCareer, saveCareer } from "./save";
 import type { Career, LivePlay, PlayCall } from "./types";
@@ -71,8 +72,8 @@ export function boot(canvas: HTMLCanvasElement): void {
     function hintFor(): string {
         if (screen === "game" && live?.phase === "live") {
             return live.call === "run"
-                ? "WASD / stick to run. Z dives. Get to the gold line."
-                : "Hold Z/X/C/V to lock a receiver. Release to lob, E for a bullet.";
+                ? "WASD / stick to run. X / Z dives. Get to the gold line."
+                : "X / Z dumps a screen. View then hold a receiver. E / RT for a bullet.";
         }
         if (screen === "game") return PLAY_CALLS[selectedCall]?.hint || "";
         return "";
@@ -158,41 +159,44 @@ export function boot(canvas: HTMLCanvasElement): void {
                 }
                 return;
             }
+            const play = live;
             const stick = applyDeadzone(snap.axes[0] || 0, snap.axes[1] || 0, 0.15);
             const move = {
                 x: stick.x * snap.sensitivity,
                 y: stick.y * snap.sensitivity
             };
-            if (live.call !== "run" && live.phase === "live") {
+            const carrier = play.players.find((player) => player.id === play.ball.carrierId);
+            const xAction = xButtonAction({
+                call: play.call,
+                receiverMode,
+                carrierRole: carrier ? carrier.role : null
+            });
+            if (play.call !== "run" && play.phase === "live") {
                 const held: Array<"X" | "Y" | "B" | "RB"> = [];
-                if (snap.pressed[BUTTON.X]) held.push("X");
+                if (xAction === "receiver" && snap.pressed[BUTTON.X]) held.push("X");
                 if (snap.pressed[BUTTON.Y]) held.push("Y");
                 if (snap.pressed[BUTTON.B]) held.push("B");
                 if (snap.pressed[BUTTON.RB]) held.push("RB");
                 if (held.length && !activeReceiver) activeReceiver = held[0] as "X" | "Y" | "B" | "RB";
                 if (activeReceiver && !held.includes(activeReceiver)) {
-                    const target = receiverForButton(live, activeReceiver);
+                    const target = receiverForButton(play, activeReceiver);
                     if (target) {
-                        throwPass(live, target, snap.pressed[BUTTON.RT] || false);
+                        throwPass(play, target, snap.pressed[BUTTON.RT] || false);
                         audio.play("throw");
                     }
                     activeReceiver = null;
-                } else if (activeReceiver && snap.pressed[BUTTON.RT] && live.ball.carrierId) {
-                    const target = receiverForButton(live, activeReceiver);
+                } else if (activeReceiver && snap.pressed[BUTTON.RT] && play.ball.carrierId) {
+                    const target = receiverForButton(play, activeReceiver);
                     if (target) {
-                        throwPass(live, target, true);
+                        throwPass(play, target, true);
                         audio.play("throw");
                     }
-                } else if (snap.pressed[BUTTON.LT] && live.call === "screen") {
-                    const back = live.players.find((player) => player.role === "rb");
-                    if (back && live.ball.carrierId) {
-                        throwPass(live, back, false);
-                        audio.play("throw");
-                    }
+                } else if ((just(snap, BUTTON.X) && xAction === "screen") || snap.pressed[BUTTON.LT]) {
+                    if (throwScreenPass(play)) audio.play("throw");
                 }
             }
-            const result = stepPlay(live, dt, move, snap.pressed[BUTTON.X] && live.call === "run", snap.pressed[BUTTON.R3]);
-            if (result && live.whistleAt > 0.55) {
+            const result = stepPlay(play, dt, move, xAction === "dive" && snap.pressed[BUTTON.X], snap.pressed[BUTTON.R3]);
+            if (result && play.whistleAt > 0.55) {
                 audio.play(result.kind === "touchdown" ? "score" : result.kind === "incomplete" ? "whistle" : "tackle");
                 const afterPlay = applyPlayResult(career.game, result);
                 const rng = mulberry32(career.seed + afterPlay.clock * 13 + afterPlay.down * 7);

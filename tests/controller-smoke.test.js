@@ -29,4 +29,6 @@ test("keyboard and Xbox mappings are present", () => {
     assert.match(gameJs, /KeyZ/);
     assert.match(gameJs, /Space/);
     assert.match(gameJs, /xbox\|elite/);
+    assert.match(gameJs, /dumps a screen/);
+    assert.match(gameJs, /xButtonAction/);
 });

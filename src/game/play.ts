@@ -179,6 +179,14 @@ export function snapPlay(play: LivePlay): void {
     }
 }
 
+export function throwScreenPass(play: LivePlay): boolean {
+    const back = play.players.find((player) => player.role === "rb");
+    if (!back) return false;
+    const wasInAir = play.ball.inAir;
+    throwPass(play, back, false);
+    return play.ball.inAir && !wasInAir;
+}
+
 export function throwPass(
     play: LivePlay,
     target: FieldPlayer,
