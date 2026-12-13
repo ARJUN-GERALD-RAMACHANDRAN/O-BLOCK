@@ -413,10 +413,10 @@ function resolveUntilUserPlays(game, userTeamId, rng) {
   return next;
 }
 var PLAY_CALLS = [
-  { id: "short_pass", label: "Short pass", hint: "Slants and outs. Hold X/Y/B/RB, release to lob." },
-  { id: "deep_pass", label: "Deep pass", hint: "Go routes. Aim and press RT for a bullet." },
-  { id: "screen", label: "Screen", hint: "LT dumps to the back. Wait for the block." },
-  { id: "run", label: "Inside run", hint: "Handoff. Steer with the stick, X to dive." }
+  { id: "short_pass", label: "Short pass", hint: "Hold a receiver, release to lob." },
+  { id: "deep_pass", label: "Deep pass", hint: "Go routes. E / RT for a bullet." },
+  { id: "screen", label: "Screen", hint: "Q / LT dumps to the back." },
+  { id: "run", label: "Inside run", hint: "Steer with the stick. Z dives." }
 ];
 // Annotate the CommonJS export names for ESM import in node:
 0 && (module.exports = {

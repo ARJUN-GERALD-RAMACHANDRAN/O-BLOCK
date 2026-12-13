@@ -1,11 +1,47 @@
 "use strict";
 
-const CACHE_NAME = "o-block-football-ts-v1";
+const CACHE_NAME = "o-block-both-v1";
 const APP_SHELL = [
     "./index.html",
+    "./retrobowl.html",
     "./service-worker.js",
     "./js/game.js",
-    "./img/icon.png"
+    "./img/icon.png",
+    "./html5game/RetroBowl.js",
+    "./html5game/coee.c",
+    "./html5game/code.css",
+    "./html5game/uph_poki.js",
+    "./html5game/splash.png",
+    "./html5game/RetroBowl_texture_0.png",
+    "./html5game/RetroBowl_texture_1.png",
+    "./html5game/Achievements.txt",
+    "./html5game/Charities.txt",
+    "./html5game/Colleges.txt",
+    "./html5game/LanguageUS.txt",
+    "./html5game/Names_F0.txt",
+    "./html5game/Names_F1.txt",
+    "./html5game/Names_L.txt",
+    "./html5game/PlayerRecords.txt",
+    "./html5game/RetroBowlHOF.txt",
+    "./html5game/Schedule17.txt",
+    "./html5game/Teams.txt",
+    "./html5game/uniforms_default.txt",
+    "./html5game/snd_audible.ogg",
+    "./html5game/snd_audience_dis.ogg",
+    "./html5game/snd_audience_fg.ogg",
+    "./html5game/snd_beep.ogg",
+    "./html5game/snd_beep2.ogg",
+    "./html5game/snd_bounce.ogg",
+    "./html5game/snd_click.ogg",
+    "./html5game/snd_kick.ogg",
+    "./html5game/snd_oof1.ogg",
+    "./html5game/snd_oof2.ogg",
+    "./html5game/snd_oof3.ogg",
+    "./html5game/snd_post.ogg",
+    "./html5game/snd_purchase.ogg",
+    "./html5game/snd_tackle.ogg",
+    "./html5game/snd_throw.ogg",
+    "./html5game/snd_timeout.ogg"
 ];
 
 self.addEventListener("install", (event) => {

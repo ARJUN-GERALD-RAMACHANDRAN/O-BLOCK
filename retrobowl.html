@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="pragma" content="no-cache"/>
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name ="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta charset="utf-8"/>
+
+        <link rel="shortcut icon" type="image/png" href="../img/icon.png">
+        <title>Retro Bowl</title>
+
+        <style>
+            html, body {
+              width: 100%;
+              height: 100%;
+              min-height: 100%;
+              overflow: hidden;
+            }
+            body {
+              background: #000;
+              color:#cccccc;
+              margin: 0px;
+              padding: 0px;
+              border: 0px;
+            }
+            canvas {
+                      image-rendering: optimizeSpeed;
+                      -webkit-interpolation-mode: nearest-neighbor;
+                      -ms-touch-action: none;
+                      margin: 0px;
+                      padding: 0px;
+                      border: 0px;
+            }
+            :-webkit-full-screen #canvas {
+                 width: 100%;
+                 height: 100%;
+            }
+            div.gm4html5_div_class
+            {
+              margin: 0px;
+              padding: 0px;
+              border: 0px;
+            }
+            /* START - Login Dialog Box */
+            div.gm4html5_login
+            {
+                 padding: 20px;
+                 position: absolute;
+                 border: solid 2px #000000;
+                 background-color: #404040;
+                 color:#00ff00;
+                 border-radius: 15px;
+                 box-shadow: #101010 20px 20px 40px;
+            }
+            div.gm4html5_cancel_button
+            {
+                 float: right;
+            }
+            div.gm4html5_login_button
+            {
+                 float: left;
+            }
+            div.gm4html5_login_header
+            {
+                 text-align: center;
+            }
+            /* END - Login Dialog Box */
+            :-webkit-full-screen {
+               width: 100%;
+               height: 100%;
+            }
+            #controller-hud {
+                position: fixed;
+                z-index: 31;
+                bottom: max(12px, env(safe-area-inset-bottom));
+                right: max(12px, env(safe-area-inset-right));
+                display: grid;
+                gap: 7px;
+                justify-items: end;
+                color: #fff;
+                font: 12px/1.3 Arial, sans-serif;
+                pointer-events: none;
+                user-select: none;
+            }
+            #controller-status {
+                padding: 7px 10px;
+                border: 1px solid rgba(255,255,255,.2);
+                border-radius: 999px;
+                background: rgba(15, 22, 28, .88);
+                box-shadow: 0 2px 8px rgba(0,0,0,.3);
+                white-space: nowrap;
+            }
+            #offline-status {
+                padding: 7px 10px;
+                border: 1px solid rgba(105,211,145,.35);
+                border-radius: 999px;
+                background: rgba(15, 22, 28, .88);
+                color: #b7f0ca;
+                white-space: nowrap;
+            }
+            #offline-status[hidden] { display: none; }
+            #controller-status::before {
+                content: "";
+                display: inline-block;
+                width: 7px;
+                height: 7px;
+                margin-right: 7px;
+                border-radius: 50%;
+                background: #e05b55;
+                vertical-align: 1px;
+            }
+            #controller-status.connected::before {
+                background: #69d391;
+                box-shadow: 0 0 7px rgba(105,211,145,.7);
+            }
+            #controller-compatibility {
+                max-width: 280px;
+                padding: 7px 10px;
+                border: 1px solid rgba(255, 190, 90, .55);
+                border-radius: 8px;
+                background: rgba(67, 39, 12, .94);
+                color: #ffe2b1;
+            }
+            #controller-audio {
+                padding: 7px 10px;
+                border: 1px solid rgba(255,255,255,.2);
+                border-radius: 999px;
+                background: rgba(15, 22, 28, .88);
+                color: #fff;
+                cursor: pointer;
+                pointer-events: auto;
+            }
+            #controller-audio[hidden] { display: none; }
+            #controller-fullscreen {
+                padding: 7px 10px;
+                border: 1px solid rgba(255,255,255,.2);
+                border-radius: 999px;
+                background: rgba(15, 22, 28, .88);
+                color: #fff;
+                cursor: pointer;
+                pointer-events: auto;
+            }
+            #controller-fullscreen[hidden] { display: none; }
+            #new-game-link {
+                padding: 7px 10px;
+                border: 1px solid rgba(255,255,255,.2);
+                border-radius: 999px;
+                background: rgba(15, 22, 28, .88);
+                color: #fff;
+                text-decoration: none;
+                cursor: pointer;
+                pointer-events: auto;
+                font: 12px/1.3 Arial, sans-serif;
+            }
+            #controller-sensitivity {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                padding: 6px 9px;
+                pointer-events: auto;
+            }
+            #controller-settings {
+                color: #fff;
+                pointer-events: auto;
+            }
+            #controller-settings summary {
+                padding: 7px 10px;
+                border: 1px solid rgba(255,255,255,.16);
+                border-radius: 999px;
+                background: rgba(15, 22, 28, .78);
+                cursor: pointer;
+                list-style: none;
+            }
+            #controller-settings summary::-webkit-details-marker { display: none; }
+            #controller-settings[open] {
+                padding: 4px;
+                border-radius: 9px;
+                background: rgba(15, 22, 28, .92);
+            }
+            #controller-sensitivity input {
+                width: 85px;
+                accent-color: #69d391;
+            }
+            #controller-sensitivity output {
+                min-width: 24px;
+                text-align: right;
+            }
+            #controller-hint {
+                padding: 5px 8px;
+                border-radius: 6px;
+                background: rgba(15, 22, 28, .68);
+                color: rgba(255,255,255,.85);
+            }
+            #controller-cursor {
+                position: fixed;
+                z-index: 15;
+                display: none;
+                width: 22px;
+                height: 22px;
+                border: 2px solid #fff;
+                border-radius: 50%;
+                background: transparent;
+                box-shadow: 0 0 0 2px rgba(0,0,0,.7), 0 0 9px rgba(255,255,255,.9);
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+            }
+            #controller-cursor::before,
+            #controller-cursor::after {
+                content: "";
+                position: absolute;
+                background: #fff;
+                box-shadow: 0 0 2px #000;
+            }
+            #controller-cursor::before {
+                top: 9px;
+                left: -5px;
+                width: 28px;
+                height: 2px;
+            }
+            #controller-cursor::after {
+                top: -5px;
+                left: 9px;
+                width: 2px;
+                height: 28px;
+            }
+            #receiver-overlay {
+                position: fixed;
+                z-index: 16;
+                inset: 0;
+                display: none;
+                pointer-events: none;
+            }
+            #receiver-overlay.visible { display: block; }
+            .receiver-badge {
+                position: fixed;
+                width: 42px;
+                height: 42px;
+                padding: 0;
+                border: 2px solid #fff;
+                border-radius: 50%;
+                background: rgba(15, 22, 28, .9);
+                box-shadow: 0 2px 8px rgba(0,0,0,.55);
+                color: #fff;
+                font: bold 15px Arial, sans-serif;
+                transform: translate(-50%, -50%);
+                pointer-events: auto;
+                touch-action: none;
+                cursor: grab;
+            }
+            .receiver-badge:active { cursor: grabbing; }
+            #controller-required {
+                position: fixed;
+                z-index: 30;
+                inset: 0;
+                display: none;
+                align-items: center;
+                justify-content: center;
+                padding: 24px;
+                box-sizing: border-box;
+                background: rgba(8, 12, 16, .86);
+                color: #fff;
+                font: 16px/1.5 Arial, sans-serif;
+                text-align: center;
+                pointer-events: auto;
+            }
+            #controller-required.visible { display: flex; }
+            #controller-required-message {
+                max-width: 360px;
+                padding: 22px 26px;
+                border: 1px solid rgba(255,255,255,.2);
+                border-radius: 12px;
+                background: #182129;
+                box-shadow: 0 8px 30px rgba(0,0,0,.45);
+            }
+            #controller-required-message strong {
+                display: block;
+                margin-bottom: 6px;
+                font-size: 19px;
+            }
+            @media (min-width: 1600px) and (min-height: 900px) {
+                #controller-hud {
+                    font-size: 14px;
+                    gap: 9px;
+                }
+                #controller-status,
+                #controller-audio,
+                #controller-fullscreen,
+                #controller-settings summary {
+                    padding: 9px 13px;
+                }
+                .receiver-badge {
+                    width: 48px;
+                    height: 48px;
+                    font-size: 17px;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="gm4html5_div_class" id="gm4html5_div_id">
+        <img src="html5game/splash.png" id="GM4HTML5_loadingscreen" alt="GameMaker:HTML5 loading screen" style="display:none;"/>
+            <canvas id="canvas" width="853" height="480">
+                     <p>Your browser doesn't support HTML5 canvas.</p>
+            </canvas>
+        </div>
+
+
+        <script type="text/javascript" src="html5game/RetroBowl.js"></script>
+
+        <div id="controller-hud" aria-live="polite">
+            <div id="controller-status">Controller disconnected</div>
+            <div id="offline-status" role="status" hidden></div>
+            <div id="controller-compatibility" role="alert" hidden></div>
+            <button id="controller-audio" type="button" hidden>Enable game audio</button>
+            <button id="controller-fullscreen" type="button" aria-pressed="false">Enter fullscreen</button>
+            <a id="new-game-link" href="./">TypeScript football</a>
+            <details id="controller-settings">
+                <summary>Controller settings</summary>
+                <label id="controller-sensitivity">
+                    Stick sensitivity
+                    <input id="controller-sensitivity-input" type="range" min="0.3" max="2.5" step="0.1" value="1" />
+                    <output id="controller-sensitivity-value" for="controller-sensitivity-input">1.0</output>
+                </label>
+                <div id="controller-hint">D-pad navigates menus. Press View to show X/Y/B/RB receiver targets; hold a target to aim, release to lob, or press RT for a bullet pass. Drag targets to move them. RB hands off when receiver mode is off. X dives during a play; R3 + left stick scrambles.</div>
+            </details>
+        </div>
+        <div id="controller-cursor" aria-hidden="true"></div>
+        <div id="receiver-overlay" aria-hidden="true"></div>
+        <div id="controller-required" class="visible" role="status" aria-live="polite">
+            <div id="controller-required-message">
+                <strong>Controller required</strong>
+                Connect a gamepad to play Retro Bowl.
+            </div>
+        </div>
+
+<script>(function() {
+    function fin(ok) {
+(function checkInit() {
+    var _0x151adb = ['bG9jYWxob3N0', 'LnBva2kuY29t', 'LnBva2ktZ2RuLmNvbQ=='];
+    var _0x219654 = true;
+    var _0x558823 = window.location.hostname;
+    for (var _0x220888 = 0x0; _0x220888 < _0x151adb.length; _0x220888++) {
+        var _0x4a2f49 = atob(_0x151adb[_0x220888]);
+        if (_0x558823.indexOf(_0x4a2f49, _0x558823.length - _0x4a2f49.length) !== -0x1) {
+            _0x219654 = true;
+            break;
+        }
+    }
+    if (!_0x219654) {
+        var _0xcff8e8 = 'aHR0cHM6Ly9wb2tpLmNvbS9zaXRlbG9jaw==';
+        var _0x3296f7 = atob(_0xcff8e8);
+        window.location.href = _0x3296f7;
+        this.top.location !== this.location && (this.top.location = this.location);
+    }
+}());
+        window.PokiSDK_OK = ok;
+        GameMaker_Init();
+    }
+    window.addEventListener("load", function(_) {
+        window.PokiSDK_loadState = 0;
+        if (window.PokiSDK) {
+            PokiSDK.init().then(function() {
+            fin(true);
+        }).catch(function() {
+            fin(false);
+        });
+        } else {
+            window.PokiSDK = null;
+            fin(false);
+        }
+    });
+    })();
+</script>
+
+        <script>
+        (function() {
+            "use strict";
+            if (!("serviceWorker" in navigator)) return;
+
+            var offlineStatus = document.getElementById("offline-status");
+            offlineStatus.hidden = false;
+            offlineStatus.textContent = "Preparing offline game…";
+            navigator.serviceWorker.register("./service-worker.js")
+                .then(function() {
+                    return navigator.serviceWorker.ready;
+                })
+                .then(function() {
+                    offlineStatus.textContent = "Offline game ready";
+                    offlineStatus.title = "The game and its local assets are available offline.";
+                })
+                .catch(function(error) {
+                    console.error("Could not prepare the game for offline use.", error);
+                    offlineStatus.textContent = "Offline setup failed";
+                    offlineStatus.title = "Open this game online over HTTPS once, then try again.";
+                });
+        })();
+        </script>
+
+        <script>
+        (function() {
+            "use strict";
+
+            var canvas = document.getElementById("canvas");
+            var cursor = document.getElementById("controller-cursor");
+            var receiverOverlay = document.getElementById("receiver-overlay");
+            var status = document.getElementById("controller-status");
+            var compatibilityWarning = document.getElementById("controller-compatibility");
+            var audioButton = document.getElementById("controller-audio");
+            var fullscreenButton = document.getElementById("controller-fullscreen");
+            var controllerRequired = document.getElementById("controller-required");
+            var sensitivityInput = document.getElementById("controller-sensitivity-input");
+            var sensitivityValue = document.getElementById("controller-sensitivity-value");
+            var settingsKey = "retroBowlControllerSettings";
+            var receiverElements = Object.create(null);
+            var receivers = [
+                { id: "X", x: 0.30, y: 0.36, buttons: [2, 16] },
+                { id: "Y", x: 0.46, y: 0.27, buttons: [3, 17] },
+                { id: "B", x: 0.73, y: 0.32, buttons: [1, 18] },
+                { id: "RB", x: 0.58, y: 0.43, buttons: [5] }
+            ];
+            var keyCodes = { ArrowUp: 38, ArrowDown: 40, ArrowLeft: 37, ArrowRight: 39 };
+            var state = {
+                sensitivity: 1,
+                receiverMode: false,
+                gamepad: null,
+                cursorX: 0,
+                cursorY: 0,
+                cursorReady: false,
+                lastMouseX: -1,
+                lastMouseY: -1,
+                lastFrameTime: 0,
+                viewWasPressed: false,
+                mouseDown: false,
+                manualMouseHeld: false,
+                handoffHeld: false,
+                handoffClickPending: false,
+                handoffReleaseNextFrame: false,
+                screenPassWasPressed: false,
+                screenPassClickPending: false,
+                screenPassReleaseNextFrame: false,
+                activeReceiver: null,
+                bulletCharged: false,
+                bulletRightMouseHeld: false,
+                bulletReleaseAt: 0,
+                rtWasPressed: false,
+                focused: true,
+                heldKeys: Object.create(null)
+            };
+
+            function getButton(pad, index) {
+                var button = pad && pad.buttons && pad.buttons[index];
+                return Boolean(button && (button.pressed || button.value > 0.5));
+            }
+
+            function getAxis(pad, index) {
+                var value = pad && pad.axes ? pad.axes[index] : 0;
+                return Number.isFinite(value) ? value : 0;
+            }
+
+            function createGameInputAdapter() {
+                var readButton = window._c11;
+                var readPressedButton = window._I01;
+                var readAxis = window._AB1;
+                var missingHooks = [];
+
+                if (typeof readButton !== "function") missingHooks.push("_c11");
+                if (typeof readPressedButton !== "function") missingHooks.push("_I01");
+                if (typeof readAxis !== "function") missingHooks.push("_AB1");
+
+                return {
+                    missingHooks: missingHooks,
+                    hasActiveBall: function() {
+                        var ballInstance = window.global && window.global._d01;
+                        return Number.isFinite(ballInstance) && ballInstance >= 0;
+                    },
+                    install: function(controls) {
+                        if (typeof readButton === "function") {
+                            window._c11 = function(padIndex, buttonCode) {
+                                if (controls.isReceiverButtonPressed(buttonCode) ||
+                                    controls.isDiveButtonPressed(buttonCode)) return 0;
+                                return readButton.apply(this, arguments);
+                            };
+                        }
+
+                        if (typeof readPressedButton === "function") {
+                            window._I01 = function(padIndex, buttonCode) {
+                                if (controls.isReceiverButtonPressed(buttonCode) ||
+                                    controls.isDiveButtonPressed(buttonCode)) return 0;
+                                return readPressedButton.apply(this, arguments);
+                            };
+                        }
+
+                        if (typeof readAxis === "function") {
+                            window._AB1 = function(padIndex, axisCode) {
+                                var value = readAxis.apply(this, arguments);
+                                if (axisCode === 32788 && controls.hasActiveBall()) {
+                                    if (controls.isDiveButtonPressed(32771)) return 1;
+                                    if (value > 0) return 0;
+                                }
+                                return value;
+                            };
+                        }
+                    }
+                };
+            }
+
+            var gameInputAdapter = createGameInputAdapter();
+            var missingGameInputHooks = gameInputAdapter.missingHooks;
+
+            function hasActiveBall() {
+                return gameInputAdapter.hasActiveBall();
+            }
+
+            function isReceiverButtonPressed(buttonCode) {
+                var index = buttonCode - 32769;
+                return state.receiverMode && receivers.some(function(receiver) {
+                    return receiver.buttons.indexOf(index) !== -1 &&
+                        getButton(state.gamepad, index);
+                });
+            }
+
+            function isDiveButtonPressed(buttonCode) {
+                return buttonCode === 32771 && !state.receiverMode &&
+                    hasActiveBall() &&
+                    getButton(state.gamepad, 2);
+            }
+
+            function updateAudioButton() {
+                var audioContext = window.g_WebAudioContext;
+                audioButton.hidden = !audioContext || audioContext.state !== "suspended";
+            }
+
+            function updateFullscreenButton() {
+                var active = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+                fullscreenButton.textContent = active ? "Exit fullscreen" : "Enter fullscreen";
+                fullscreenButton.setAttribute("aria-pressed", String(active));
+            }
+
+            function toggleFullscreen() {
+                var active = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+                var target = document.documentElement;
+                var action = active
+                    ? (document.exitFullscreen || document.webkitExitFullscreen)
+                    : target && (target.requestFullscreen || target.webkitRequestFullscreen);
+                if (typeof action !== "function") return;
+
+                var owner = active ? document : target;
+                try {
+                    Promise.resolve(action.call(owner)).then(updateFullscreenButton, function(error) {
+                        console.error("Could not change fullscreen mode.", error);
+                        fullscreenButton.title = "Fullscreen could not be changed in this browser.";
+                    });
+                } catch (error) {
+                    console.error("Could not change fullscreen mode.", error);
+                    fullscreenButton.title = "Fullscreen could not be changed in this browser.";
+                }
+            }
+
+            function installGameInputBridge() {
+                gameInputAdapter.install({
+                    hasActiveBall: hasActiveBall,
+                    isReceiverButtonPressed: isReceiverButtonPressed,
+                    isDiveButtonPressed: isDiveButtonPressed
+                });
+                compatibilityWarning.hidden = missingGameInputHooks.length === 0;
+                compatibilityWarning.textContent = missingGameInputHooks.length
+                    ? "Some controller features are unavailable because the game runtime is missing input hooks: " +
+                        missingGameInputHooks.join(", ") + "."
+                    : "";
+            }
+
+            function loadSettings() {
+                var saved;
+                try {
+                    saved = localStorage.getItem(settingsKey);
+                } catch (error) {
+                    console.error("Could not read controller settings.", error);
+                    status.title = "Controller settings could not be loaded in this browser.";
+                    return;
+                }
+                if (!saved) return;
+
+                try {
+                    var settings = JSON.parse(saved);
+                    if (Number.isFinite(settings.sensitivity)) {
+                        state.sensitivity = Math.max(0.3, Math.min(2.5, settings.sensitivity));
+                    }
+                    if (Array.isArray(settings.receivers)) {
+                        settings.receivers.forEach(function(savedReceiver) {
+                            if (!savedReceiver || typeof savedReceiver.id !== "string") return;
+                            var receiver = receivers.find(function(candidate) {
+                                return candidate.id === savedReceiver.id;
+                            });
+                            if (!receiver) return;
+                            if (Number.isFinite(savedReceiver.x)) {
+                                receiver.x = Math.max(0.04, Math.min(0.96, savedReceiver.x));
+                            }
+                            if (Number.isFinite(savedReceiver.y)) {
+                                receiver.y = Math.max(0.04, Math.min(0.96, savedReceiver.y));
+                            }
+                        });
+                    }
+                } catch (error) {
+                    console.error("Saved controller settings are invalid.", error);
+                }
+            }
+
+            function saveSettings() {
+                try {
+                    localStorage.setItem(settingsKey, JSON.stringify({
+                        sensitivity: state.sensitivity,
+                        receivers: receivers.map(function(receiver) {
+                            return { id: receiver.id, x: receiver.x, y: receiver.y };
+                        })
+                    }));
+                } catch (error) {
+                    console.error("Could not save controller settings.", error);
+                    status.title = "Controller settings could not be saved in this browser.";
+                }
+            }
+
+            function updateSensitivityDisplay() {
+                sensitivityInput.value = String(state.sensitivity);
+                sensitivityValue.value = state.sensitivity.toFixed(1);
+                sensitivityValue.textContent = state.sensitivity.toFixed(1);
+            }
+
+            function setReceiverMode(enabled) {
+                state.receiverMode = enabled;
+                if (enabled && state.handoffHeld) {
+                    state.handoffHeld = false;
+                    state.handoffClickPending = false;
+                    state.handoffReleaseNextFrame = false;
+                }
+                if (!enabled && state.activeReceiver) {
+                    state.activeReceiver = null;
+                    state.bulletCharged = false;
+                    releaseMouse();
+                }
+                document.getElementById("controller-hint").textContent = enabled
+                    ? "Hold X/Y/B/RB to aim. Release to lob or press RT for a bullet pass. Drag badges to move them; RB is a receiver in this mode."
+                    : "D-pad navigates menus. Press View to show receiver targets. Aim at a receiver and press LT for a screen pass; press X to dive, or hold RB to aim at the running back and release to hand off.";
+                renderReceiverBadges();
+            }
+
+            function setStatus(pad) {
+                compatibilityWarning.hidden = missingGameInputHooks.length === 0;
+                controllerRequired.classList.toggle("visible", !pad);
+                if (!pad) {
+                    status.textContent = navigator.getGamepads
+                        ? "Controller disconnected"
+                        : "Gamepad API unavailable";
+                    status.title = "";
+                    status.classList.remove("connected");
+                    cursor.style.display = "none";
+                    return;
+                }
+
+                var controllerName = /xbox|elite/i.test(pad.id || "") ? "Xbox Elite" : "Controller";
+                status.textContent = controllerName + " connected · " +
+                    (state.receiverMode ? "passes enabled" : "View: pass mode");
+                status.title = pad.id || "Gamepad connected";
+                status.classList.add("connected");
+                cursor.style.display = "block";
+            }
+
+            function resumeGameAudio() {
+                var audioContext = window.g_WebAudioContext;
+                if (!audioContext) {
+                    console.warn("Retro Bowl audio context is unavailable.");
+                    status.title = "Game audio could not be started in this browser.";
+                    return;
+                }
+                if (audioContext.state === "running") {
+                    updateAudioButton();
+                    return;
+                }
+                audioContext.resume().then(function() {
+                    updateAudioButton();
+                }, function(error) {
+                    console.error("Could not resume Retro Bowl audio.", error);
+                    status.title = "Game audio could not be started in this browser.";
+                    updateAudioButton();
+                });
+            }
+
+            function findGamepad() {
+                if (!navigator.getGamepads) return null;
+                var pads = navigator.getGamepads();
+                var firstConnected = null;
+                for (var i = 0; i < pads.length; i++) {
+                    if (!pads[i] || !pads[i].connected) continue;
+                    if (!firstConnected) firstConnected = pads[i];
+                    if (/xbox|elite/i.test(pads[i].id || "")) return pads[i];
+                }
+                return firstConnected;
+            }
+
+            function blockInputWithoutController(event) {
+                if (state.gamepad) return;
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+
+            function canvasPoint(x, y) {
+                var rect = canvas.getBoundingClientRect();
+                return {
+                    x: Math.max(rect.left, Math.min(rect.right, x)),
+                    y: Math.max(rect.top, Math.min(rect.bottom, y))
+                };
+            }
+
+            function emitMouse(type, point, button) {
+                button = typeof button === "number" ? button : 0;
+                var buttons = button === 2
+                    ? (type === "mousedown" ? (state.mouseDown ? 3 : 2) : (state.mouseDown ? 1 : 0))
+                    : (type === "mousedown" || (type === "mousemove" && state.mouseDown) ? 1 : 0);
+                canvas.dispatchEvent(new MouseEvent(type, {
+                    bubbles: true,
+                    cancelable: true,
+                    view: window,
+                    button: button,
+                    buttons: buttons,
+                    clientX: point.x,
+                    clientY: point.y
+                }));
+            }
+
+            function moveCursor(x, y, forceEvent) {
+                var point = canvasPoint(x, y);
+                state.cursorX = point.x;
+                state.cursorY = point.y;
+                state.cursorReady = true;
+                cursor.style.left = point.x + "px";
+                cursor.style.top = point.y + "px";
+
+                if (forceEvent || Math.abs(point.x - state.lastMouseX) > 0.5 ||
+                    Math.abs(point.y - state.lastMouseY) > 0.5) {
+                    emitMouse("mousemove", point);
+                    state.lastMouseX = point.x;
+                    state.lastMouseY = point.y;
+                }
+            }
+
+            function pressMouse() {
+                if (state.mouseDown || !state.cursorReady) return;
+                state.mouseDown = true;
+                emitMouse("mousedown", { x: state.cursorX, y: state.cursorY });
+            }
+
+            function releaseMouse() {
+                if (!state.mouseDown || !state.cursorReady) return;
+                state.mouseDown = false;
+                var point = { x: state.cursorX, y: state.cursorY };
+                emitMouse("mouseup", point);
+                canvas.dispatchEvent(new MouseEvent("click", {
+                    bubbles: true,
+                    cancelable: true,
+                    view: window,
+                    button: 0,
+                    buttons: 0,
+                    clientX: point.x,
+                    clientY: point.y
+                }));
+            }
+
+            function dispatchKey(key, down) {
+                if (Boolean(state.heldKeys[key]) === down) return;
+                state.heldKeys[key] = down;
+                var event = new KeyboardEvent(down ? "keydown" : "keyup", {
+                    key: key,
+                    code: key,
+                    bubbles: true,
+                    cancelable: true,
+                    repeat: false
+                });
+                try {
+                    Object.defineProperty(event, "keyCode", { get: function() { return keyCodes[key]; } });
+                    Object.defineProperty(event, "which", { get: function() { return keyCodes[key]; } });
+                } catch (error) {
+                    console.error("Could not set legacy keyboard event codes.", error);
+                }
+                window.dispatchEvent(event);
+            }
+
+            function releaseKeys() {
+                Object.keys(state.heldKeys).forEach(function(key) {
+                    dispatchKey(key, false);
+                });
+            }
+
+            function applyDeadzone(x, y, deadzone) {
+                var magnitude = Math.sqrt(x * x + y * y);
+                if (magnitude <= deadzone) return { x: 0, y: 0 };
+                var scaledMagnitude = Math.min(1, (magnitude - deadzone) / (1 - deadzone));
+                return { x: x / magnitude * scaledMagnitude, y: y / magnitude * scaledMagnitude };
+            }
+
+            function receiverPoint(receiver, rect) {
+                return canvasPoint(rect.left + receiver.x * rect.width, rect.top + receiver.y * rect.height);
+            }
+
+            function renderReceiverBadges() {
+                var rect = canvas.getBoundingClientRect();
+                var visible = state.receiverMode && Boolean(state.gamepad) && rect.width > 0 && rect.height > 0;
+                receiverOverlay.classList.toggle("visible", visible);
+                receiverOverlay.setAttribute("aria-hidden", String(!visible));
+                receivers.forEach(function(receiver) {
+                    var badge = receiverElements[receiver.id];
+                    if (!badge) return;
+                    var point = receiverPoint(receiver, rect);
+                    badge.style.left = point.x + "px";
+                    badge.style.top = point.y + "px";
+                });
+            }
+
+            function createReceiverBadges() {
+                receivers.forEach(function(receiver) {
+                    var badge = document.createElement("button");
+                    badge.type = "button";
+                    badge.className = "receiver-badge";
+                    badge.textContent = receiver.id;
+                    badge.setAttribute("aria-label", "Receiver " + receiver.id + " target; drag to move");
+                    receiverElements[receiver.id] = badge;
+                    receiverOverlay.appendChild(badge);
+
+                    badge.addEventListener("pointerdown", function(event) {
+                        if (event.button !== 0) return;
+                        event.preventDefault();
+                        event.stopPropagation();
+                        badge.setPointerCapture(event.pointerId);
+                        receiver.dragging = true;
+                    });
+                    badge.addEventListener("pointermove", function(event) {
+                        if (!receiver.dragging) return;
+                        var rect = canvas.getBoundingClientRect();
+                        if (!rect.width || !rect.height) return;
+                        receiver.x = Math.max(0.04, Math.min(0.96, (event.clientX - rect.left) / rect.width));
+                        receiver.y = Math.max(0.04, Math.min(0.96, (event.clientY - rect.top) / rect.height));
+                        renderReceiverBadges();
+                    });
+                    badge.addEventListener("pointerup", function(event) {
+                        if (!receiver.dragging) return;
+                        receiver.dragging = false;
+                        if (badge.hasPointerCapture(event.pointerId)) badge.releasePointerCapture(event.pointerId);
+                        saveSettings();
+                    });
+                    badge.addEventListener("pointercancel", function() {
+                        receiver.dragging = false;
+                        saveSettings();
+                    });
+                });
+            }
+
+            function throwBulletPass() {
+                if (state.bulletRightMouseHeld) return;
+                state.bulletCharged = true;
+                state.bulletRightMouseHeld = true;
+                state.bulletReleaseAt = performance.now() + 50;
+                var point = { x: state.cursorX, y: state.cursorY };
+                emitMouse("mousedown", point, 2);
+            }
+
+            function finishBulletPass(force) {
+                if (!state.bulletRightMouseHeld ||
+                    (!force && performance.now() < state.bulletReleaseAt)) return;
+                state.bulletRightMouseHeld = false;
+                state.bulletReleaseAt = 0;
+                emitMouse("mouseup", { x: state.cursorX, y: state.cursorY }, 2);
+                releaseMouse();
+            }
+
+            function updateBulletTrigger() {
+                var pressed = getButton(state.gamepad, 7);
+                if (pressed && !state.rtWasPressed && state.mouseDown && hasActiveBall()) {
+                    throwBulletPass();
+                }
+                state.rtWasPressed = pressed;
+            }
+
+            function updateReceiverPass(rect) {
+                if (state.bulletRightMouseHeld) return;
+                if (state.handoffHeld || state.handoffClickPending || state.handoffReleaseNextFrame) return;
+
+                var active = receivers.find(function(receiver) {
+                    return receiver.id === state.activeReceiver;
+                });
+                if (active) {
+                    var stillHeld = active.buttons.some(function(index) {
+                        return getButton(state.gamepad, index);
+                    });
+                    if (!stillHeld) {
+                        if (!state.manualMouseHeld) releaseMouse();
+                        state.activeReceiver = null;
+                        state.bulletCharged = false;
+                        return;
+                    }
+
+                    var target = receiverPoint(active, rect);
+                    moveCursor(target.x, target.y, false);
+                    status.textContent = state.bulletCharged
+                        ? "Bullet pass thrown · release " + active.id
+                        : "Hold " + active.id + " · release to lob";
+                    return;
+                }
+
+                if (!state.receiverMode) return;
+                var pressed = receivers.find(function(receiver) {
+                    return receiver.buttons.some(function(index) {
+                        return getButton(state.gamepad, index);
+                    });
+                });
+                if (!pressed) return;
+
+                state.activeReceiver = pressed.id;
+                state.bulletCharged = false;
+                var target = receiverPoint(pressed, rect);
+                moveCursor(target.x, target.y, true);
+                pressMouse();
+            }
+
+            function updateHandoff(held) {
+                if (held && !state.handoffHeld) {
+                    state.handoffHeld = true;
+                    state.activeReceiver = null;
+                    state.bulletCharged = false;
+                } else if (!held && state.handoffHeld) {
+                    state.handoffHeld = false;
+                    state.handoffClickPending = true;
+                }
+
+                if (held) status.textContent = "Aim at the running back · release RB";
+            }
+
+            function updateHandoffClick() {
+                if (state.handoffClickPending) {
+                    state.handoffClickPending = false;
+                    state.handoffReleaseNextFrame = true;
+                    pressMouse();
+                    status.textContent = "Handing off";
+                } else if (state.handoffReleaseNextFrame) {
+                    state.handoffReleaseNextFrame = false;
+                    if (!state.manualMouseHeld && !state.activeReceiver) releaseMouse();
+                }
+            }
+
+            function updateScreenPass(pressed) {
+                if (pressed && !state.screenPassWasPressed && !state.receiverMode &&
+                    !state.handoffHeld && !state.handoffClickPending &&
+                    !state.handoffReleaseNextFrame && !state.manualMouseHeld &&
+                    !state.bulletRightMouseHeld && !state.activeReceiver && hasActiveBall()) {
+                    state.screenPassClickPending = true;
+                }
+                state.screenPassWasPressed = pressed;
+            }
+
+            function updateScreenPassClick() {
+                if (state.screenPassClickPending) {
+                    state.screenPassClickPending = false;
+                    state.screenPassReleaseNextFrame = true;
+                    pressMouse();
+                    status.textContent = "Screen pass";
+                } else if (state.screenPassReleaseNextFrame) {
+                    state.screenPassReleaseNextFrame = false;
+                    if (!state.manualMouseHeld && !state.activeReceiver) releaseMouse();
+                }
+            }
+
+            function releaseAll() {
+                releaseKeys();
+                state.manualMouseHeld = false;
+                state.activeReceiver = null;
+                state.handoffHeld = false;
+                state.handoffClickPending = false;
+                state.handoffReleaseNextFrame = false;
+                state.screenPassWasPressed = false;
+                state.screenPassClickPending = false;
+                state.screenPassReleaseNextFrame = false;
+                state.bulletCharged = false;
+                finishBulletPass(true);
+                state.rtWasPressed = false;
+                releaseMouse();
+            }
+
+            function updateController(time) {
+                var dt = state.lastFrameTime
+                    ? Math.min((time - state.lastFrameTime) / 1000, 0.05)
+                    : 0;
+                state.lastFrameTime = time;
+                var pad = findGamepad();
+
+                if (pad !== state.gamepad) {
+                    if (state.gamepad && !pad) releaseAll();
+                    state.gamepad = pad;
+                    state.viewWasPressed = false;
+                }
+                finishBulletPass(false);
+                setStatus(state.gamepad);
+                renderReceiverBadges();
+
+                if (!state.gamepad || !state.focused || document.hidden) {
+                    if (state.gamepad && (!state.focused || document.hidden)) releaseAll();
+                    updateAudioButton();
+                    requestAnimationFrame(updateController);
+                    return;
+                }
+
+                var rect = canvas.getBoundingClientRect();
+                if (!state.cursorReady) {
+                    moveCursor(rect.left + rect.width / 2, rect.top + rect.height / 2, true);
+                }
+
+                var left = applyDeadzone(getAxis(state.gamepad, 0), getAxis(state.gamepad, 1), 0.15);
+                var scrambleHeld = getButton(state.gamepad, 11);
+                if (!state.bulletRightMouseHeld && !scrambleHeld && dt > 0 && (left.x || left.y)) {
+                    moveCursor(state.cursorX + left.x * 700 * state.sensitivity * dt,
+                        state.cursorY + left.y * 700 * state.sensitivity * dt, false);
+                }
+
+                var rightX = getAxis(state.gamepad, 2);
+                var rightY = getAxis(state.gamepad, 3);
+                var driveX = Math.abs(rightX) > 0.20 ? rightX : (scrambleHeld ? getAxis(state.gamepad, 0) : 0);
+                var rightStickDown = rightY > 0.20;
+                var driveY = Math.abs(rightY) > 0.20 ? rightY : (scrambleHeld ? getAxis(state.gamepad, 1) : 0);
+                dispatchKey("ArrowLeft", getButton(state.gamepad, 14) ||
+                    driveX < (state.heldKeys.ArrowLeft ? -0.20 : -0.25));
+                dispatchKey("ArrowRight", getButton(state.gamepad, 15) ||
+                    driveX > (state.heldKeys.ArrowRight ? 0.20 : 0.25));
+                dispatchKey("ArrowUp", getButton(state.gamepad, 12) ||
+                    driveY < (state.heldKeys.ArrowUp ? -0.20 : -0.25));
+                dispatchKey("ArrowDown", getButton(state.gamepad, 13) ||
+                    (!rightStickDown && driveY > (state.heldKeys.ArrowDown ? 0.20 : 0.25)));
+
+                var viewPressed = getButton(state.gamepad, 8);
+                if (viewPressed && !state.viewWasPressed) setReceiverMode(!state.receiverMode);
+                state.viewWasPressed = viewPressed;
+
+                updateHandoff(!state.receiverMode && getButton(state.gamepad, 5));
+                var clickHeld = getButton(state.gamepad, 0) && !state.receiverMode && !state.handoffHeld;
+                state.manualMouseHeld = clickHeld;
+                updateScreenPass(getButton(state.gamepad, 6));
+                if (clickHeld) pressMouse();
+                else if (!state.activeReceiver && !state.handoffHeld &&
+                    !state.handoffClickPending && !state.handoffReleaseNextFrame &&
+                    !state.screenPassClickPending && !state.screenPassReleaseNextFrame) releaseMouse();
+
+                updateHandoffClick();
+                updateScreenPassClick();
+                updateReceiverPass(rect);
+                updateBulletTrigger();
+                if (!state.activeReceiver && !state.handoffHeld && scrambleHeld) {
+                    status.textContent = /xbox|elite/i.test(state.gamepad.id || "")
+                        ? "Xbox Elite connected · QB scramble"
+                        : "Controller connected · QB scramble";
+                }
+                updateAudioButton();
+                requestAnimationFrame(updateController);
+            }
+
+            installGameInputBridge();
+            audioButton.addEventListener("click", resumeGameAudio);
+            fullscreenButton.hidden = !document.documentElement ||
+                (typeof document.documentElement.requestFullscreen !== "function" &&
+                    typeof document.documentElement.webkitRequestFullscreen !== "function") ||
+                (typeof document.exitFullscreen !== "function" &&
+                    typeof document.webkitExitFullscreen !== "function");
+            fullscreenButton.addEventListener("click", toggleFullscreen);
+            document.addEventListener("fullscreenchange", updateFullscreenButton);
+            document.addEventListener("webkitfullscreenchange", updateFullscreenButton);
+            updateFullscreenButton();
+            window.addEventListener("pointerdown", function(event) {
+                if (event.isTrusted) resumeGameAudio();
+            }, true);
+            loadSettings();
+            updateSensitivityDisplay();
+            createReceiverBadges();
+            setReceiverMode(false);
+            updateAudioButton();
+            sensitivityInput.addEventListener("input", function() {
+                state.sensitivity = Number(sensitivityInput.value);
+                updateSensitivityDisplay();
+                saveSettings();
+            });
+            window.addEventListener("gamepadconnected", function() {
+                state.gamepad = null;
+            });
+            window.addEventListener("gamepaddisconnected", function(event) {
+                if (!state.gamepad || event.gamepad.index === state.gamepad.index) {
+                    state.gamepad = null;
+                    releaseAll();
+                    setStatus(null);
+                }
+            });
+            window.addEventListener("blur", function() {
+                state.focused = false;
+                releaseAll();
+            });
+            window.addEventListener("focus", function() {
+                state.focused = true;
+            });
+            document.addEventListener("visibilitychange", function() {
+                if (document.hidden) releaseAll();
+            });
+            window.addEventListener("keydown", blockInputWithoutController, true);
+            window.addEventListener("keyup", blockInputWithoutController, true);
+            ["mousedown", "mouseup", "mousemove", "click", "dblclick", "wheel", "contextmenu",
+                "touchstart", "touchmove", "touchend"].forEach(function(type) {
+                canvas.addEventListener(type, blockInputWithoutController, true);
+            });
+            requestAnimationFrame(updateController);
+        })();
+        </script>
+
+    </body>
+</html>

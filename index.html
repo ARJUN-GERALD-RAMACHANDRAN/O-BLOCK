@@ -69,10 +69,18 @@
                 background: #69d391;
                 box-shadow: 0 0 7px rgba(105,211,145,.7);
             }
-            #controller-audio, #controller-fullscreen, #controller-settings {
+            #controller-audio, #controller-fullscreen, #controller-settings, #classic-link {
                 color: #fff;
                 cursor: pointer;
                 pointer-events: auto;
+            }
+            #classic-link {
+                padding: 7px 10px;
+                border: 1px solid rgba(255,255,255,.2);
+                border-radius: 999px;
+                background: rgba(15, 22, 28, .88);
+                text-decoration: none;
+                white-space: nowrap;
             }
             #controller-settings summary {
                 padding: 7px 10px;
@@ -136,6 +144,7 @@
             <div id="controller-compatibility" role="alert" hidden></div>
             <button id="controller-audio" type="button" hidden>Enable game audio</button>
             <button id="controller-fullscreen" type="button" aria-pressed="false">Enter fullscreen</button>
+            <a id="classic-link" href="./retrobowl.html">Classic Retro Bowl</a>
             <details id="controller-settings">
                 <summary>Controller settings</summary>
                 <label id="controller-sensitivity">

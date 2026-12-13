@@ -14,6 +14,7 @@ test("the page loads the TypeScript game bundle, not GameMaker", () => {
     assert.doesNotMatch(html, /html5game\/RetroBowl\.js/);
     assert.doesNotMatch(html, /GameMaker_Init/);
     assert.match(html, /O-BLOCK Football/);
+    assert.match(html, /retrobowl\.html/);
 });
 
 test("the compiled game includes the arcade football boot path", () => {

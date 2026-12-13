@@ -887,6 +887,9 @@
     ctx.font = "22px Trebuchet MS, sans-serif";
     ctx.fillText("A / Space  Play", 84, 420);
     ctx.fillText("D-pad / arrows  choose   \xB7   Keyboard or gamepad", 84, 460);
+    ctx.fillStyle = "#9db0c0";
+    ctx.font = "18px Trebuchet MS, sans-serif";
+    ctx.fillText("Classic Retro Bowl with the Xbox bridge: retrobowl.html", 84, 510);
   }
   function drawTeamSelect(ctx, career, selected) {
     paintBackdrop(ctx);
@@ -947,7 +950,10 @@
     });
     ctx.fillStyle = "#fff";
     ctx.font = "22px Trebuchet MS, sans-serif";
-    ctx.fillText("A  Play this week     B  New career", 80, 660);
+    ctx.fillText("A  Play this week     B  New career", 80, 640);
+    ctx.fillStyle = "#9db0c0";
+    ctx.font = "18px Trebuchet MS, sans-serif";
+    ctx.fillText("Classic Retro Bowl: use the Classic Retro Bowl link", 80, 676);
   }
   function drawFinal(ctx, career) {
     const game = career.game;

@@ -1,6 +1,11 @@
 # O-BLOCK Football
 
-The playable game is an original TypeScript arcade football sim. It is not a GameMaker project and it does not load `html5game/RetroBowl.js`.
+This repository serves **two games**:
+
+| URL | Game |
+| --- | --- |
+| `/` (`index.html`) | Original TypeScript arcade football. Keyboard or gamepad. |
+| `/retrobowl.html` | Classic Retro Bowl (`html5game/RetroBowl.js`) with the Xbox/controller bridge from `main`. |
 
 Git author, commit signature, and pull request author are three different
 identities. See [docs/git-identity.md](docs/git-identity.md) for the intended
@@ -15,7 +20,14 @@ the PR author.
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000/` in a browser. A gamepad is optional. Keyboard works immediately:
+- TypeScript game: `http://localhost:8000/`
+- Classic Retro Bowl: `http://localhost:8000/retrobowl.html`
+
+Each page links to the other (Classic Retro Bowl / TypeScript football).
+
+### TypeScript game (`/`)
+
+A gamepad is optional. Keyboard works immediately:
 
 - **A / Space / Enter:** select, snap, continue
 - **Arrows / D-pad:** choose team or play
@@ -27,8 +39,24 @@ Open `http://localhost:8000/` in a browser. A gamepad is optional. Keyboard work
 - **Z on a run:** dive
 - **Ctrl / R:** scramble
 
+Saves live in this browser under `oblockFootballCareer`.
+
+### Classic Retro Bowl (`/retrobowl.html`)
+
+This is the GameMaker HTML5 export plus the controller-only HUD:
+
+- Left stick / D-pad: move the cursor
+- A: confirm / snap
+- RT: bullet pass (right-click pulse while aiming)
+- View: show receiver badges (X / Y / B / RB)
+- X: dive (not right-stick down)
+- RB: receiver in pass mode, handoff otherwise
+
+The page still requires a controller (or the smoke-test harness). Do not edit
+`html5game/RetroBowl.js`.
+
 For XREAL One, connect the glasses as a 1920x1080 external display and select
-**Enter fullscreen**. The game keeps 16:9 canvas scaling.
+**Enter fullscreen**. The TypeScript game keeps 16:9 canvas scaling.
 
 ```sh
 npm install --no-save esbuild typescript
@@ -37,12 +65,17 @@ npm run prepare-game
 
 That typechecks, bundles `src/game` into `js/game.js`, and runs `node --test tests/*.test.js`.
 
-## How a drive works
+## How a TypeScript drive works
 
 Pick a play before the snap. Short and deep passes use the receiver buttons; release to lob or press RT for a bullet. Screen dumps to the running back. Runs hand off — steer with the stick and dive with X. Opponent possessions are simulated until you get the ball back. A season is seven weeks.
 
-Saves live in this browser under `oblockFootballCareer`.
+## Offline cache
+
+`service-worker.js` precaches both shells: `js/game.js` for `/` and the
+`html5game/` runtime, textures, sounds, and data files for `/retrobowl.html`.
 
 ## GameMaker files
 
-`html5game/` still holds the old compiled Retro Bowl export. Do not load or edit that runtime for this game. The TypeScript source of truth is `src/game/`.
+`html5game/` holds the compiled Retro Bowl export used only by `retrobowl.html`.
+Do not decompile or rewrite that runtime. The TypeScript source of truth for `/`
+is `src/game/`.
