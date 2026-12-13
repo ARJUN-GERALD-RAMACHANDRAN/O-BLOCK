@@ -67,7 +67,9 @@ organization can own the repo and own a bot; the PR still shows a User or Bot.
 
 The lowest-friction bot for this repo is **`github-actions[bot]`**, using
 `.github/workflows/organization-identity-check.yml` and `GITHUB_TOKEN`. Do
-not substitute a personal access token.
+not substitute a personal access token. The full click-by-click setup for a
+machine user, an organization-owned GitHub App, and this Actions bot is in
+[org-bot-account.md](org-bot-account.md).
 
 After this workflow is on the default branch:
 
