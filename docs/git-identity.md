@@ -102,7 +102,7 @@ claiming organization authorship in PR text. Safe owner setup:
 
 ## Hard boundaries
 
-- Do not rewrite or port the Retro Bowl runtime to another language.
+- Do not edit or decompile `html5game/RetroBowl.js`. The playable game is the TypeScript project in `src/game/`.
 - Do not edit `html5game/RetroBowl.js` for identity work.
 - Do not claim the organization authored older commits it did not make.
 - Do not rewrite published history or force-push `main` to restyle old

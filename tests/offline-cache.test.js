@@ -54,8 +54,8 @@ test("install precaches every local game asset", async () => {
     await installPromise;
 
     assert.ok(harness.cache.addedAssets.includes("./index.html"));
-    assert.ok(harness.cache.addedAssets.includes("./html5game/RetroBowl.js"));
-    assert.ok(harness.cache.addedAssets.includes("./html5game/RetroBowl_texture_0.png"));
+    assert.ok(harness.cache.addedAssets.includes("./js/game.js"));
+    assert.ok(harness.cache.addedAssets.includes("./img/icon.png"));
     for (const asset of harness.cache.addedAssets) {
         assert.ok(fs.existsSync(path.join(root, asset.replace(/^\.\//, ""))), asset);
     }

@@ -1,4 +1,6 @@
-# O-BLOCK Retro Bowl
+# O-BLOCK Football
+
+The playable game is an original TypeScript arcade football sim. It is not a GameMaker project and it does not load `html5game/RetroBowl.js`.
 
 Git author, commit signature, and pull request author are three different
 identities. See [docs/git-identity.md](docs/git-identity.md) for the intended
@@ -7,67 +9,40 @@ repo-local author (`ARJUN-GERALD-RAMACHANDRAN <arjun@ramachandran.xyz>`), the
 the limits of hosted agent signing. GitHub cannot make the organization login
 the PR author.
 
-The root `index.html` is the canonical site entry point. It loads the shipped
-GameMaker game from `html5game/RetroBowl.js` and adds the Xbox/gamepad controls.
-`production.html` and the files under `fix/` are retained legacy artifacts; do
-not edit or remove them as part of the active game without confirming the
-deployment that uses them.
-
 ## Run locally
-
-From the repository root, start a static server:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000/` in a browser. Connect a gamepad before playing.
+Open `http://localhost:8000/` in a browser. A gamepad is optional. Keyboard works immediately:
+
+- **A / Space / Enter:** select, snap, continue
+- **Arrows / D-pad:** choose team or play
+- **WASD:** move the quarterback or runner
+- **Z / X / C / V:** receivers X / Y / B / RB
+- **E or Shift:** bullet pass
+- **Q:** screen dump
+- **F or View:** pass-target overlay hint
+- **Z on a run:** dive
+- **Ctrl / R:** scramble
+
 For XREAL One, connect the glasses as a 1920x1080 external display and select
-**Enter fullscreen** to hide browser chrome. The game keeps its native 16:9
-canvas scaling, and the controller HUD and receiver targets are enlarged on
-Full HD displays; no XREAL-specific browser API is required.
-For controller regressions, use Node.js 16 or newer:
+**Enter fullscreen**. The game keeps 16:9 canvas scaling.
 
 ```sh
-node --test tests/*.test.js
+npm install --no-save esbuild typescript
+npm run prepare-game
 ```
 
-## Offline play and saves
+That typechecks, bundles `src/game` into `js/game.js`, and runs `node --test tests/*.test.js`.
 
-Open the game online once and wait for **Offline game ready** in the controller
-HUD. The service worker preloads the local game runtime, graphics, sounds, and
-data files (about 14 MB). After that first download, open the same site again
-while offline. Offline caching requires HTTPS, or `localhost` during local
-development.
+## How a drive works
 
-Campaign progress continues to use the game's built-in autosave and browser
-save system; the offline cache stores game files separately and does not
-replace campaign data. Saves stay in that browser and site origin, so they do
-not automatically sync to another device or a different URL. Avoid private
-browsing and clearing the site's data if you want to keep progress. Offline
-setup notices appear in the page HUD and do not rely on browser push
-notifications.
+Pick a play before the snap. Short and deep passes use the receiver buttons; release to lob or press RT for a bullet. Screen dumps to the running back. Runs hand off — steer with the stick and dive with X. Opponent possessions are simulated until you get the ball back. A season is seven weeks.
 
-## Controller controls
+Saves live in this browser under `oblockFootballCareer`.
 
-- **Left stick:** Move the on-screen cursor. **A:** Click/select.
-- **LT during an active play:** Send a screen pass at the cursor. Aim near the
-  receiver first; the pass is sent as a quick click at that position.
-- **View:** Toggle receiver targets. Hold **X**, **Y**, **B**, or **RB** to aim
-  at that target; release to lob, or press **RT** while holding to send the
-  game's right-click bullet-pass input. RT also maps to right-click while
-  manually aiming a pass. The simulated right-click is held across game frames
-  so Retro Bowl can detect it. Drag the displayed targets to reposition them;
-  positions and stick sensitivity are saved in local storage.
-- **RB outside receiver mode:** Hand off. **Right stick:** Run/juke. **X during
-  a play:** Dive. Right-stick down is blocked from triggering a dive.
-- **D-pad:** Navigate menus. **R3 + left stick:** Scramble.
+## GameMaker files
 
-## Game runtime notes
-
-The customized controller bridge is in the final inline script in `index.html`.
-Its `GameInputAdapter` isolates the GameMaker runtime's private input hooks, so
-a runtime update can still break those integrations. The original GameMaker
-project/source is not present in this repository; `html5game/RetroBowl.js` is a
-generated runtime. Keep game logic changes out of that minified bundle and run
-the smoke test after changing the controller bridge or replacing the runtime.
+`html5game/` still holds the old compiled Retro Bowl export. Do not load or edit that runtime for this game. The TypeScript source of truth is `src/game/`.

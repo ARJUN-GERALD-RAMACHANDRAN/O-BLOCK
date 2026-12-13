@@ -1,0 +1,16 @@
+{
+  "name": "o-block-football",
+  "private": true,
+  "description": "Original TypeScript arcade football game for O-BLOCK",
+  "scripts": {
+    "build": "esbuild src/game/index.ts --bundle --outfile=js/game.js --target=es2019 --sourcemap",
+    "build:rules": "esbuild src/game/rules.ts --bundle --platform=node --format=cjs --outfile=js/rules.cjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build:rules && node --test tests/*.test.js",
+    "prepare-game": "npm run typecheck && npm run build && npm run test"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}
