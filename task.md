@@ -1,13 +1,13 @@
 # Agent task: organization-authored commits and PRs
 
 ## Goal
-
+ 
 Use the repository owner's authorized organization identity for future commits
 and pull requests when that identity is available. Keep the existing game and
 controller code working. Explain any platform-enforced identity limits.
 
 ## Work
-
+ 
 1. Set the intended Git author defaults to
    `ARJUN-GERALD-RAMACHANDRAN <arjun@ramachandran.xyz>` in the appropriate
    Git config scope. Prefer repo-local config for a repo-only change; use
